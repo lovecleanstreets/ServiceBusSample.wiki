@@ -6,7 +6,7 @@ This is a two way integration, you can use it to receive reports from Love Clean
 
 ## Basic Architecture
 
-When a report is added or updated information to placed upon the service bus. The message will live for x days or until it is removed.
+When a report is added or updated information to placed upon the service bus. The message will live for 10 days or until it is removed.
 
 Reports created or update in any of the Love Clean Streets websites or apps are posted to the service bus, along with updates from the admin panel.
 
@@ -14,7 +14,7 @@ Each local authority has it own queue, which is filtered for that authority and 
 
 When a local authority wants to update a report they place a message on the incoming queue, this is picked up by the love clean streets service and the report is updated as required. 
 
-The message is XML format, the content for the outgoing and incoming messages are different. 
+The message is XML format, the content for the outgoing and incoming messages are different.  
 
 ### Outgoing Messages
 
@@ -58,5 +58,11 @@ These are sent when a report is created in Love Clean Streets.
 All the data collected when a user creates a report plus other information which is added as part of the creation process.
 
 This includes the local authority name, ward name, notes, category name, geocoded address, latitude, longitude, easting, northing, extra questions, date / time the report was created and who created it. 
+
+### When does this happen?
+
+The report information is posted to the service bus as the last action in the create report process and will be ready to be received from the service within a few seconds of being posted. 
+
+
 
 
