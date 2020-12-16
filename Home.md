@@ -89,6 +89,7 @@ The format is similar to the outgoing message.
 xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
 xmlns="http://schemas.datacontract.org/2004/07/LoveCleanStreets.Contracts.ServiceBus">
 <CategoryId>1</CategoryId>
+<EmailAddress>email@bbits.co.uk</EmailAddress>
 <DateTimeRecorded>2009-09-26T20:11:00.3705066+01:00</DateTimeRecorded>
 <Description>Description</Description>
 <ImageData>/9j/4AAQSkZJRgABAQA...ooAKKKKACiiigD/2Q==</ImageData>
@@ -118,3 +119,13 @@ xmlns="http://schemas.datacontract.org/2004/07/LoveCleanStreets.Contracts.Servic
 ```
 
 A [C# class sample is provided here.](https://github.com/lovecleanstreets/ServiceBusSample/wiki/C%23-Incoming-Message)
+
+### Do I have to supply all the information for the update?
+
+No, the only item you have to provide is the reportId.  This is how the reports are updated. Every update does create an update which is viewable within the admin panel. So it is best advice to provide an description for the update.
+
+### What about status or completing a report?
+
+You can set the status id for a report and / or the completion flag with a completed date time as part of your update.
+
+
