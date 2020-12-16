@@ -16,6 +16,8 @@ When a local authority wants to update a report they place a message on the inco
 
 The message is XML format, the content for the outgoing and incoming messages are different.  
 
+We have different queues and implementations for test and live Love Clean Streets deployments.
+
 ### Outgoing Messages
 
 These are sent when a report is created in Love Clean Streets.
@@ -63,6 +65,8 @@ This includes the local authority name, ward name, notes, category name, geocode
 
 The report information is posted to the service bus as the last action in the create report process and will be ready to be received from the service within a few seconds of being posted. 
 
+## How do I receive messages from the Service Bus?
 
+This depends on your consuming platform, examples in various languages are provided from [Microsoft](https://docs.microsoft.com/en-gb/azure/service-bus-messaging/service-bus-samples).   
 
-
+Your receiving code should subscribe the topic https://mediaklik.servicebus.windows.net/testreports/{subscription-name} with the authentication information supplied. 
