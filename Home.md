@@ -71,4 +71,11 @@ This includes the local authority name, ward name, notes, category name, geocode
 
 The report information is posted to the service bus as the last action in the create report process and will be ready to be received from the service within a few seconds of being posted. 
 
+## How do I sent updates to Love Clean Streets?
+
+Updates are placed on the incoming service bus queue https://mediaklik.servicebus.windows.net/testincoming, the Love Clean Streets service will then process them within a few seconds of being received. 
+
+### What about validation?  
+
+Due to the nature of service bus architecture you cannot get instant validation feedback on your message. All incoming message are validated and logged, invalid messages are not processed. 
 
