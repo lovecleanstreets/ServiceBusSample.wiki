@@ -126,6 +126,6 @@ No, the only item you have to provide is the reportId.  This is how the reports 
 
 ### What about status or completing a report?
 
-You can set the status id for a report and / or the completion flag with a completed date time as part of your update.
+You can set the [Status Id](https://github.com/lovecleanstreets/ServiceBusSample/wiki/Status-Codes) for a report and / or the completion flag with a completed date time as part of your update.
 
 
