@@ -81,4 +81,40 @@ Due to the nature of service bus architecture you cannot get instant validation 
 
 ### Incoming Messages
 
-The format is similar to the outgoing message
+The format is similar to the outgoing message.
+
+```XML
+<?xml version="1.0" encoding="utf-8"?>
+<ClientReportItem
+xmlns:i="http://www.w3.org/2001/XMLSchema-instance"
+xmlns="http://schemas.datacontract.org/2004/07/LoveCleanStreets.Contracts.ServiceBus">
+<CategoryId>1</CategoryId>
+<DateTimeRecorded>2009-09-26T20:11:00.3705066+01:00</DateTimeRecorded>
+<Description>Description</Description>
+<ImageData>/9j/4AAQSkZJRgABAQA...ooAKKKKACiiigD/2Q==</ImageData>
+<ImageUrl i:nil="true" />
+<Latitude>55.3435</Latitude>
+<Longitude>-4.53</Longitude>
+<NotifyEmail>true</NotifyEmail>
+<ReportId>00000000-0000-0000-0000-000000000000</ReportId>
+<ReportItemId>00000000-0000-0000-0000-000000000000</ReportItemId>
+<ResponseRequired>true</ResponseRequired>
+<StatusId>1</StatusId>
+<URPN>1234567890</URPN>
+<AssignedTo>ian@bbits.co.uk</AssignedTo>
+<Tags xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+<a:string>tag1</a:string>
+<a:string>tag2</a:string>
+<a:string>tag3</a:string>
+</Tags>
+<Completed>true</Completed>
+<CompletedDate>2009-09-26T20:11:00.3705066+01:00</CompletedDate>
+<Approved>true</Approved>
+<JobName>This is the job name</JobName>
+<Easting>538261</Easting>
+<Northing>173322</Northing>
+</ClientReportItem>
+
+```
+
+A [C# class sample is provided here.](https://github.com/lovecleanstreets/ServiceBusSample/wiki/C%23-Incoming-Message)
