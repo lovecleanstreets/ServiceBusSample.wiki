@@ -1,1 +1,60 @@
-Welcome to the ServiceBusSample wiki!
+# Introduction
+
+You can use the [Azure Service Bus Messaging](https://docs.microsoft.com/en-gb/azure/service-bus-messaging/)  to integrate into Love Clean Streets.
+
+This is a two way integration, you can use it to receive reports from Love Clean Streets and to provide an update.
+
+## Basic Architecture
+
+When a report is added or updated in the admin panel to Love Clean Streets information to placed upon the service bus. The message will live for x days or until it is removed.
+
+Each local authority has it own queue and can only be accessed by the local authority.  Authentication details are provided as required. 
+
+When a local authority wants to update a report they place a message on the incoming queue, this is picked up by the love clean streets service and the report is updated as required. 
+
+The message is XML format, the content for the outgoing and incoming messages are different. 
+
+### Outgoing Messages
+
+These are sent when a report is created in Love Clean Streets.
+
+```XML <?xml version="1.0" encoding="utf-16"?>
+<Report xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <ReportItemId>d9b447e7-2bea-49b2-b748-45ad5cf64331</ReportItemId>
+  <ReportId>1d12f36f-f6a4-6887-9529-1c65e349d0a6</ReportId>
+  <ReportLocation>Some address with post code</ReportLocation>
+  <Latitude>43.022150319894833</Latitude>
+  <Longitude>-2.1521639974013</Longitude>
+  <ReportUrl>https://lovecleanstreets.com/reports/report/1d12f36f-f6a4-6887-9529-1c65e349d0a6</ReportUrl>
+  <ImageUrl>https://api.mediaklik.com/images/d9b557e7-2bea-49b2-b748-45ad5cf64331</ImageUrl>
+  <Description>Description which has been entered by the end user</Description>
+  <Tags />
+  <Status>Unknown</Status>
+  <StatusId>1</StatusId>
+  <IsComplete>false</IsComplete>
+  <CompleteDate>0001-01-01T00:00:00</CompleteDate>
+  <CreatedByEmail>email@bbits.co.uk</CreatedByEmail>
+  <CreatedDateTime>2020-12-16T10:39:03.94</CreatedDateTime>
+  <Approved>false</Approved>
+  <JobCode>2135621</JobCode>
+  <LocalAuthority>Wirral District</LocalAuthority>
+  <LocalAuthorityId>297</LocalAuthorityId>
+  <WardName>Wallasey Ward</WardName>
+  <AssignedToDate>0001-01-01T00:00:00</AssignedToDate>
+  <CategoryName>Community Clean Up</CategoryName>
+  <CategoryId>12577</CategoryId>
+  <CategoryIntegrationCode />
+  <Easting>329710.67121861712</Easting>
+  <Northing>392228.065913632</Northing>
+  <ActivityId>0</ActivityId>
+  <ExtraQuestions />
+</Report>
+```
+
+### What information is posted?
+
+All the data collected when a user creates a report plus other information which is added as part of the creation process.
+
+This includes the local authority name, ward name, notes, category name, geocoded address, latitude, longitude, easting, northing, extra questions, date / time the report was created and who created it. 
+
+
