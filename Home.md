@@ -79,3 +79,6 @@ Updates are placed on the incoming service bus queue https://mediaklik.servicebu
 
 Due to the nature of service bus architecture you cannot get instant validation feedback on your message. All incoming message are validated and logged, invalid messages are not processed. 
 
+### Incoming Messages
+
+The format is similar to the outgoing message
