@@ -128,6 +128,13 @@ No, the only item you have to provide is the reportId.  This is how the reports 
 
 You can set the [Status Id](https://github.com/lovecleanstreets/ServiceBusSample/wiki/Status-Codes) for a report and / or the completion flag with a completed date time as part of your update.
 
+## Will the reporting user see the update?
+
+This depends on how you have setup Love Clean Streets.   You can set the system so that the reporting user can see all updates on their own reports, email support if you want this switching on. 
+
+If you don't have all updates visible enabled you can approve individual updates which the end user will then see, please note approving the update will automatically approve the report for public viewing, so caution should be used before approving all reports and updates.
+
+
 # Other message formats?
 
 Q: Can I post / receive information in other formats? 
