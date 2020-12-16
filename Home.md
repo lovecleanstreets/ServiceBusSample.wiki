@@ -6,9 +6,11 @@ This is a two way integration, you can use it to receive reports from Love Clean
 
 ## Basic Architecture
 
-When a report is added or updated in the admin panel to Love Clean Streets information to placed upon the service bus. The message will live for x days or until it is removed.
+When a report is added or updated information to placed upon the service bus. The message will live for x days or until it is removed.
 
-Each local authority has it own queue and can only be accessed by the local authority.  Authentication details are provided as required. 
+Reports created or update in any of the Love Clean Streets websites or apps are posted to the service bus, along with updates from the admin panel.
+
+Each local authority has it own queue, which is filtered for that authority and can only be accessed by the local authority.  Authentication details are provided as required. 
 
 When a local authority wants to update a report they place a message on the incoming queue, this is picked up by the love clean streets service and the report is updated as required. 
 
