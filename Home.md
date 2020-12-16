@@ -52,7 +52,7 @@ These are sent when a report is created in Love Clean Streets.
   <ExtraQuestions />
 </Report>
 ```
-A C# representation of the above XML is available here. [example](http://example.com)
+A C# representation of the above XML is available [here](https://github.com/lovecleanstreets/ServiceBusSample/wiki/C%23-Post-Report-Class)
 ### What information is posted?
 
 All the data collected when a user creates a report plus other information which is added as part of the creation process.
