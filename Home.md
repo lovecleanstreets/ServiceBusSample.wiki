@@ -12,7 +12,7 @@ Reports created or updated in any of the Love Clean Streets websites or apps are
 
 Each local authority has it own queue, which is filtered for that authority and can only be accessed by the local authority.  Authentication details are provided as required. 
 
-When a local authority wants to update a report they place a message on the incoming queue, this is picked up by the love clean streets service and the report is updated as required. 
+When a local authority wants to update a report they place a message on the incoming queue, this is picked up by the Love Clean Streets service and the report is updated as required. 
 
 The message is XML format, the content for the outgoing and incoming messages are different.  
 
