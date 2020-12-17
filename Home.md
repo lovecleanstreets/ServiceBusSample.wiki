@@ -6,9 +6,9 @@ This is a two way integration, you can use it to receive reports from Love Clean
 
 ## Basic Architecture
 
-When a report is added or updated information to placed upon the service bus. The message will live for 10 days or until it is removed.
+When a report is added or updated information to placed on the service bus. The message will live for 10 days or until it is removed.
 
-Reports created or update in any of the Love Clean Streets websites or apps are posted to the service bus, along with updates from the admin panel.
+Reports created or updated in any of the Love Clean Streets websites or apps are posted to the service bus, along with updates from the admin panel.
 
 Each local authority has it own queue, which is filtered for that authority and can only be accessed by the local authority.  Authentication details are provided as required. 
 
